@@ -1,5 +1,6 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index } from 'typeorm';
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, CreateDateColumn, UpdateDateColumn, Index, JoinColumn } from 'typeorm';
 import { User } from '../../users/entities/user.entity';
+import { Category } from '../../categories/entities/category.entity';
 
 export enum TaskStatus {
   OPEN = 'open',
@@ -10,11 +11,13 @@ export enum TaskStatus {
   APPROVED = 'approved',
   COMPLETED = 'completed',
   CANCELLED = 'cancelled',
+  ACTIVE = 'active',
 }
 
 export enum TaskType {
   ONE_TIME = 'one_time',
   RECURRING = 'recurring',
+  CAMPAIGN = 'campaign',
 }
 
 export enum OriginSystem {
@@ -72,13 +75,29 @@ export class Task {
   assignedAgent: User;
 
   @Column({ nullable: true })
-  assignedAgentId: string;
+  assignedAgentId: string | null;
 
   @Column('simple-array', { nullable: true })
   requiredSkills: string[];
 
   @Column({ nullable: true })
-  dueDate: Date;
+  scheduledAt: Date;
+
+  @Column({ default: false })
+  isConsultancy: boolean;
+
+  @Column({ nullable: true })
+  estimatedTime: string;
+
+  @Column({ nullable: true })
+  icon: string;
+
+  @ManyToOne(() => Category, { nullable: true })
+  @JoinColumn({ name: 'categoryId' })
+  category: Category;
+
+  @Column({ nullable: true })
+  categoryId: string;
 
   @CreateDateColumn()
   createdAt: Date;

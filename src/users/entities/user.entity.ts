@@ -101,6 +101,12 @@ export class User {
   @Exclude()
   currentHashedRefreshToken: string;
 
+  @Column({ type: 'jsonb', nullable: true })
+  notificationSettings: Record<string, boolean>;
+
+  @Column({ type: 'int', default: 0 })
+  strategicImpactScore: number;
+
   @CreateDateColumn()
   createdAt: Date;
 

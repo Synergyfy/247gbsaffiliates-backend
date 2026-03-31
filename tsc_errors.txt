@@ -1,0 +1,4 @@
+﻿src/admin/users/dto/update-user-status.dto.ts(3,28): error TS2307: Cannot find module '../../users/entities/user.entity' or its corresponding type declarations.
+src/admin/users/dto/update-verification-status.dto.ts(3,36): error TS2307: Cannot find module '../../users/entities/user.entity' or its corresponding type declarations.
+src/tasks/tasks.service.spec.ts(89,5): error TS2322: Type '"uuid-agent-1"' is not assignable to type 'null'.
+src/tasks/tasks.service.spec.ts(97,5): error TS2322: Type '"uuid-agent-1"' is not assignable to type 'null'.

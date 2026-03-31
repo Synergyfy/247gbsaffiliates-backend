@@ -1,6 +1,6 @@
-import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min, IsArray, IsDateString } from 'class-validator';
+import { IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Min, IsArray, IsDateString, IsBoolean } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { TaskType } from '../entities/task.entity';
+import { TaskStatus, TaskType } from '../entities/task.entity';
 
 export class CreateTaskDto {
   @ApiProperty({ example: 'Fix SEO issues on landing page' })
@@ -22,6 +22,11 @@ export class CreateTaskDto {
   @IsEnum(TaskType)
   @IsOptional()
   type?: TaskType;
+  
+  @ApiProperty({ enum: TaskStatus, default: TaskStatus.OPEN })
+  @IsEnum(TaskStatus)
+  @IsOptional()
+  status?: TaskStatus;
 
   @ApiProperty({ example: ['SEO', 'HTML'] })
   @IsArray()
@@ -33,4 +38,24 @@ export class CreateTaskDto {
   @IsDateString()
   @IsOptional()
   dueDate?: string;
+
+  @ApiProperty({ example: 'uuid-agent' })
+  @IsString()
+  @IsOptional()
+  assignedAgentId?: string | null;
+
+  @ApiProperty({ example: 'USD' })
+  @IsString()
+  @IsOptional()
+  currency?: string;
+
+  @ApiProperty({ example: '4h' })
+  @IsString()
+  @IsOptional()
+  estimatedTime?: string;
+
+  @ApiProperty({ example: false })
+  @IsBoolean()
+  @IsOptional()
+  isConsultancy?: boolean;
 }

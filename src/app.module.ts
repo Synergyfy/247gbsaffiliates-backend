@@ -15,6 +15,12 @@ import { WalletModule } from './wallet/wallet.module';
 import { MessagingModule } from './messaging/messaging.module';
 import { CategoriesModule } from './categories/categories.module';
 import { SectorsModule } from './sectors/sectors.module';
+import { AdminModule } from './admin/admin.module';
+import { SettingsModule } from './settings/settings.module';
+import { AccountManagerModule } from './account-manager/account-manager.module';
+import { AgentModule } from './agent/agent.module';
+import { ConsultantModule } from './consultant/consultant.module';
+import { LearningModule } from './learning/learning.module';
 
 @Module({
   imports: [
@@ -48,6 +54,12 @@ import { SectorsModule } from './sectors/sectors.module';
     MessagingModule,
     CategoriesModule,
     SectorsModule,
+    AdminModule,
+    SettingsModule,
+    AccountManagerModule,
+    AgentModule,
+    ConsultantModule,
+    LearningModule,
   ],
   controllers: [AppController],
   providers: [

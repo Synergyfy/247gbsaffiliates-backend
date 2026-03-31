@@ -19,8 +19,13 @@ export class FindTasksQueryDto {
   @IsString()
   search?: string;
 
-  @ApiProperty({ required: false })
-  @IsOptional()
-  @IsString()
-  status?: string;
-}
+   @ApiProperty({ required: false })
+   @IsOptional()
+   @IsString()
+   status?: string;
+
+   @ApiProperty({ required: false })
+   @IsOptional()
+   @IsString()
+   categoryId?: string;
+ }

@@ -2,7 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { Wallet } from './entities/wallet.entity';
-import { Transaction, TransactionType } from './entities/transaction.entity';
+import { Transaction, TransactionType, TransactionStatus } from './entities/transaction.entity';
 
 @Injectable()
 export class WalletService {
@@ -45,6 +45,15 @@ export class WalletService {
       where: { walletId: wallet.id },
       order: { createdAt: 'DESC' },
     });
+  }
+
+  async getTotalRevenue(): Promise<number> {
+    const result = await this.transactionRepo.createQueryBuilder('t')
+      .select('SUM(t.amount)', 'total')
+      .where('t.status = :status', { status: TransactionStatus.COMPLETED })
+      .andWhere('t.type IN (:...types)', { types: [TransactionType.DEPOSIT, TransactionType.PAYMENT] })
+      .getRawOne();
+    return Number(result?.total || 0);
   }
 }
 

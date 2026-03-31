@@ -6,7 +6,12 @@ import { UsersService } from '../users/users.service';
 import { UserRole } from '../users/entities/user.entity';
 import { ForbiddenException, BadRequestException, NotFoundException } from '@nestjs/common';
 
-const mockTask = {
+const mockTask: {
+  id: string;
+  title: string;
+  status: TaskStatus;
+  assignedAgentId: string | null;
+} = {
   id: 'uuid-task-1',
   title: 'Affiliate Task',
   status: TaskStatus.OPEN,
@@ -41,15 +46,23 @@ const mockUsersService = {
   }),
 };
 
+import { HttpService } from '@nestjs/axios';
+import { ConfigService } from '@nestjs/config';
+
 describe('TasksService (AffiliateBackend)', () => {
   let service: TasksService;
 
   beforeEach(async () => {
+    const mockHttpService = { patch: jest.fn() };
+    const mockConfigService = { get: jest.fn().mockReturnValue('mock-value') };
+
     const module: TestingModule = await Test.createTestingModule({
       providers: [
         TasksService,
         { provide: getRepositoryToken(Task), useValue: mockRepo },
         { provide: UsersService, useValue: mockUsersService },
+        { provide: HttpService, useValue: mockHttpService },
+        { provide: ConfigService, useValue: mockConfigService },
       ],
     }).compile();
 
@@ -71,6 +84,21 @@ describe('TasksService (AffiliateBackend)', () => {
     const result = await service.createFromCentral(dto);
     expect(mockRepo.create).toHaveBeenCalledWith(expect.objectContaining({ externalTaskId: 'ext-1' }));
     expect(result.status).toBe(TaskStatus.OPEN);
+  });
+
+  it('should handle empty string agentId by setting it to null (UUID Fix)', async () => {
+    const dto = {
+      title: 'Fix UUID Task',
+      description: 'Test empty string',
+      budget: 100,
+      assignedAgentId: '', // Empty string from frontend
+    };
+    
+    // We want to see that mockRepo.create is called with null, NOT ""
+    await service.create('client-1', dto as any);
+    expect(mockRepo.create).toHaveBeenCalledWith(expect.objectContaining({
+      assignedAgentId: null
+    }));
   });
 
   it('should assign task to agent', async () => {

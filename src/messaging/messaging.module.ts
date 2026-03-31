@@ -4,9 +4,13 @@ import { MessagingController } from './messaging.controller';
 import { MessagingService } from './messaging.service';
 import { Conversation } from './entities/conversation.entity';
 import { Message } from './entities/message.entity';
+import { UsersModule } from '../users/users.module';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Conversation, Message])],
+  imports: [
+    TypeOrmModule.forFeature([Conversation, Message]),
+    UsersModule,
+  ],
   controllers: [MessagingController],
   providers: [MessagingService],
 })

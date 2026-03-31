@@ -12,6 +12,40 @@ export class UsersService {
     @InjectRepository(User)
     private usersRepository: Repository<User>,
   ) {}
+  
+  async countAll(): Promise<number> {
+    return this.usersRepository.count();
+  }
+
+  async findRecent(limit: number = 5): Promise<User[]> {
+    return this.usersRepository.find({
+      order: { createdAt: 'DESC' },
+      take: limit,
+    });
+  }
+
+  async findAll(page: number = 1, limit: number = 10, role?: UserRole, search?: string): Promise<[User[], number]> {
+    const skip = (page - 1) * limit;
+    const qb = this.usersRepository.createQueryBuilder('user');
+    
+    if (role) {
+      qb.andWhere('user.role = :role', { role });
+    }
+    
+    if (search) {
+      qb.andWhere('(user.email ILIKE :search OR user.firstName ILIKE :search OR user.lastName ILIKE :search)', { search: `%${search}%` });
+    }
+    
+    return qb.orderBy('user.createdAt', 'DESC')
+      .skip(skip)
+      .take(limit)
+      .getManyAndCount();
+  }
+
+  async remove(id: string): Promise<void> {
+    const user = await this.findOne(id);
+    await this.usersRepository.remove(user);
+  }
 
   async create(createUserDto: CreateUserDto): Promise<User> {
     const existingUser = await this.usersRepository.findOne({

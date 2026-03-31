@@ -30,16 +30,16 @@ export class CreateUserDto {
 
   @ApiProperty({ example: 'uuid-sector' })
   @IsUUID()
-  @IsNotEmpty()
+  @IsOptional()
   sectorId: string;
 
   @ApiProperty({ example: 'uuid-category' })
   @IsUUID()
-  @IsNotEmpty()
+  @IsOptional()
   categoryId: string;
 
   @ApiProperty({ example: 'uuid-subcategory' })
   @IsUUID()
-  @IsNotEmpty()
+  @IsOptional()
   subCategoryId: string;
 }
