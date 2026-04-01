@@ -28,4 +28,8 @@ export class FindTasksQueryDto {
    @IsOptional()
    @IsString()
    categoryId?: string;
+   @ApiProperty({ required: false })
+   @IsOptional()
+   @IsString()
+   assignedAgentId?: string;
  }

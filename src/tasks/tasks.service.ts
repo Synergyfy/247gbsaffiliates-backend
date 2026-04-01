@@ -87,11 +87,12 @@ export class TasksService implements OnModuleInit {
   }
 
   async findAll(query: FindTasksQueryDto) {
-    const { page = 1, limit = 10, search, status } = query;
+    const { page = 1, limit = 10, search, status, assignedAgentId } = query;
     const skip = (page - 1) * limit;
 
     const where: any = {};
     if (status) where.status = status;
+    if (assignedAgentId) where.assignedAgentId = assignedAgentId;
     if (search) where.title = Like(`%${search}%`);
 
     const [items, total] = await this.tasksRepo.findAndCount({
